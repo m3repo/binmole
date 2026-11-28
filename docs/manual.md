@@ -5,7 +5,7 @@ mapScope shows what is inside your Delphi executable. It reads the detailed `.ma
 **Key features**
 
 - **Generics and RTTI report** — what generic types and their instantiations cost, and how much type information (VMT/RTTI) your binary carries.
-- **Compare with a baseline** — keep the current map, rebuild, and see which units, segments and generics grew or shrank.
+- **Compare with a baseline** — keep the current map, rebuild, and see which units, segments, generics, imports, classes and resources changed.
 - **Resource browser** — string tables as text, images and icons as previews.
 - **Searchable hex view** — the bytes of the real executable, with text, number and byte-sequence search; selected items are highlighted.
 - **URL-based navigation** — every item has its own link; back and forward work like in a browser, and links can be copied.
@@ -126,9 +126,11 @@ To see what a change did to your binary:
 1. Load the map of the current build.
 2. **File → Keep as baseline**.
 3. Change your code and rebuild.
-4. Press **F5** (Reload). mapScope opens the comparison: overall numbers, segments, units that are new, gone or changed in size (with totals, and new or removed units grouped by area such as `Vcl` or `MyLib.Pdf`), symbols that are new, gone or changed in size, plus the changes in generics.
+4. Press **F5** (Reload). mapScope opens the comparison: overall numbers, segments, units that are new, gone or changed in size (with totals, and new or removed units grouped by area such as `Vcl` or `MyLib.Pdf`), symbols that are new, gone or changed in size (grouped by unit and type: methods under their class, copies of a generic type under `TList<>`), plus the changes in generics.
 
-**File → Compare with…** (Ctrl+Shift+O) compares the loaded map with any other `.map` file instead. This also works for two different programs: load the map of the program that has a feature, then compare it with the map of the program that lacks it. Everything listed as *new* (new units, new symbols in shared units) is what the first program has in addition — an upper limit for what the feature would add to the second one.
+If the executables are there as well, the comparison also covers what they tell themselves: file size and sections, imported DLLs and functions (new imports are often the quickest hint at what a change pulls in), Delphi classes that are new, gone or have a different instance size, published methods, and resources.
+
+**File → Compare with…** (Ctrl+Shift+O) compares the loaded map with any other `.map` file, or with an EXE, DLL or BPL, instead. Two executables without a map can be compared, too — then only the executable part is shown. This also works for two different programs: load the map of the program that has a feature, then compare it with the map of the program that lacks it. Everything listed as *new* (new units, new symbols in shared units) is what the first program has in addition — an upper limit for what the feature would add to the second one.
 
 ## Hex dump in its own window
 
@@ -149,7 +151,7 @@ To see what a change did to your binary:
 |---|---|
 | Ctrl+O | Open a map |
 | F5 | Reload |
-| Ctrl+Shift+O | Compare with another map |
+| Ctrl+Shift+O | Compare with another map or executable |
 | Alt+← / Alt+→ | Back / forward |
 | Ctrl+F3 | Filter the tree |
 | Ctrl+Q | Filter the current tree level (again: switch mode) |

@@ -1,22 +1,25 @@
 # mapScope manual
 
-mapScope shows what is inside your Delphi executable. It reads the detailed `.map` file the linker writes next to your EXE, DLL or BPL and breaks the binary down into segments, units, classes, methods and resources — with exact sizes, charts and the bytes themselves. Use it to find out why an executable is as large as it is, what a library or a generic type really costs, and what changed between two builds.
+mapScope shows what is inside your Delphi executable. It reads the detailed `.map` file the linker writes next to your EXE, DLL or BPL and breaks the binary down into segments, units, classes, methods and resources — with exact sizes, charts, the machine code and the bytes themselves. Without a map it still reads the executable itself: headers, sections, imports, resources, and the units and classes of a Delphi binary. Use it to find out why an executable is as large as it is, what a library or a generic type really costs, and what changed between two builds.
 
 **Key features**
 
 - **Generics and RTTI report** — what generic types and their instantiations cost, and how much type information (VMT/RTTI) your binary carries.
 - **Compare with a baseline** — keep the current map, rebuild, and see which units, segments, generics, imports, classes and resources changed.
-- **Resource browser** — string tables as text, images and icons as previews.
+- **Machine code** — the disassembly of each routine, with the Pascal source lines above it; compare the code of two generic instantiations.
+- **Executables without a map** — headers, sections, imports, resources, Delphi units and classes with their instance sizes.
+- **Resource browser** — string tables as text, images, icons and SVG as previews, Delphi forms as text.
 - **Searchable hex view** — the bytes of the real executable, with text, number and byte-sequence search; selected items are highlighted.
 - **URL-based navigation** — every item has its own link; back and forward work like in a browser, and links can be copied.
 
 This manual covers what you need to work with mapScope. It is deliberately short — most things explain themselves once a map is loaded.
 
 - [Preparing your project](#preparing-your-project)
-- [Opening a map](#opening-a-map)
+- [Opening a file](#opening-a-file)
 - [The main window](#the-main-window)
 - [The structure tree](#the-structure-tree)
 - [Pages](#pages)
+- [Machine code](#machine-code)
 - [The hex dump](#the-hex-dump)
 - [Searching](#searching)
 - [Resources](#resources)
@@ -34,13 +37,15 @@ mapScope needs the **detailed** map file:
 
 **Project → Options → Building → Delphi Compiler → Linking → Map file = Detailed**
 
-Build the project. The linker writes `YourProject.map` next to `YourProject.exe`. mapScope works with the map alone, but keep the executable next to it: then you also get the hex dump, resource previews and string tables.
+Build the project. The linker writes `YourProject.map` next to `YourProject.exe`. mapScope works with the map alone, but keep the executable next to it: then you also get the hex dump, resource previews, string tables and the machine code of each routine.
 
-## Opening a map
+## Opening a file
 
-- **File → Open** (Ctrl+O) and pick a `.map` file, or
-- drag a `.map` file onto the window — dragging the EXE, DLL or BPL works too, mapScope then takes the `.map` next to it, or
-- pass the `.map` on the command line: `mapScope.exe C:\Work\MyApp.map`.
+- **File → Open** (Ctrl+O) and pick a `.map` file or an executable (`.exe`, `.dll`, `.bpl`), or
+- drag one onto the window — for a dragged EXE, DLL or BPL mapScope takes the `.map` next to it if there is one, or
+- pass it on the command line: `mapScope.exe C:\Work\MyApp.map`.
+
+An executable without a map shows what the file itself tells: the branches *Executable*, *Delphi* (for Delphi binaries) and *Resources*, but no segments, units or symbols.
 
 Large maps are read in the background; the window stays usable meanwhile. Recently opened files are listed in the **File** menu.
 
@@ -53,7 +58,9 @@ If the map and the executable do not belong together (for example an old map nex
 - **Right, bottom:** the hex dump of the executable.
 - **Footer:** file names, the byte under the mouse, number of units and symbols.
 
-The **View** menu switches the layout (Ctrl+Shift+1/2/3: document and hex dump, document only, large hex dump). Ctrl+Shift+Space, or a double-click on a pane's title bar, maximizes the pane; the other panes stay visible as collapsed title bars. Click one of them (or press Ctrl+Shift+Space again) to get the layout back.
+**Maximize an area:** double-click its title bar, or press **Ctrl+Shift+Space**. The other areas stay visible as collapsed title bars; click one of them (or press Ctrl+Shift+Space again) to get the layout back.
+
+The **View** menu switches the layout (Ctrl+Shift+1/2/3: document and hex dump, document only, large hex dump).
 
 Every selection is remembered: **Alt+←** and **Alt+→** go back and forth; right-click the back button for the history list. Links on the pages work the same way.
 
@@ -66,6 +73,8 @@ Light and dark mode: the moon icon in the bar on the left.
 | **Segments** | `.text`, `.data`, … — each with the units that contribute to it, down to the single symbols |
 | **Units** | every unit with its classes, methods and other symbols |
 | **Resources** | resources of the executable by type (icons, strings, forms, …) |
+| **Executable** | the file itself: headers with the security flags, data directories, sections, imports per DLL, relocations |
+| **Delphi** | units and classes found in the executable, and the class hierarchy; a class page shows its ancestors, instance size, published fields and methods |
 | **Reports** | evaluations across all units (see [Reports](#reports)) |
 
 Each entry shows its size. **Ctrl+F3** (or the magnifier above the tree) filters the tree by name.
@@ -82,7 +91,14 @@ Selecting an entry shows its page: sizes, charts, and lists that link to related
 
 - **Ctrl+F** searches in the page, **F3** finds the next match.
 - **Ctrl+Plus / Ctrl+Minus / Ctrl+0** (or Ctrl+mouse wheel) zoom.
+- Addresses and file offsets on the executable and resource pages are links: a click selects those bytes in the hex dump.
 - Tables have a copy button in their corner; the copy goes to the clipboard as text and as a table you can paste into Excel or Word.
+
+## Machine code
+
+The page of a routine ends with its **Code**: the disassembly from the executable, with addresses, bytes and instructions. Calls and jumps are named after their target, string literals are shown as text, and the referenced symbols are listed below as links. If mapScope finds your project file (next to the map, or a few levels up from `Win32`/`Win64`), the Pascal source lines stand above the instructions they belong to; otherwise use **File → Set project file…**. Machine code is shown for 32-bit executables; for 64-bit ones the page says so.
+
+For a method of a generic type, *Other instantiations* lists the same method in the other copies of the type. **compare** opens both side by side: identical, identical except addresses, identical except type arguments, or different — with the differences.
 
 ## The hex dump
 
@@ -91,6 +107,7 @@ The hex dump shows the bytes of the executable. When you select something in the
 - **Click** a byte: the footer tells you the section, the address and the symbol it belongs to.
 - **Double-click** a byte: jumps to that symbol or resource in the tree.
 - **Drag** (or Shift+click) selects bytes.
+- **View → Text as text** shows text resources (manifest, XML, HTML …) as readable text instead of hex.
 - **Right-click** a highlighted area for: *Copy as hex text*, *Copy as text*, *Save bytes…*, *Set length…*, and *Keep mark* — a kept mark stays until you remove it and can be renamed.
 
 ## Searching
@@ -109,7 +126,7 @@ Text is found regardless of case. The **Sel** button limits the search to the by
 
 ## Resources
 
-Under **Resources** in the tree you find the resources of the executable by type. Images (PNG, JPEG, GIF, BMP) and icons are shown as a preview — an icon group shows all its sizes side by side. String tables list their texts with their numbers.
+Under **Resources** in the tree you find the resources of the executable by type. Images (PNG, JPEG, GIF, BMP, SVG) and icons are shown as a preview — an icon group shows all its sizes side by side, an SVG also shows its XML. String tables list their texts with their numbers. Delphi forms are shown as text, as in the form editor's *View as Text*, with embedded images as previews; the form links to its class in the *Delphi* branch and back.
 
 ## Reports
 
@@ -117,6 +134,7 @@ Under **Resources** in the tree you find the resources of the executable by type
 |---|---|
 | **Generics** | how much of your code are generic instantiations (`TList<T>`, `TDictionary<K,V>` …), which types cost the most, and where the copies come from |
 | **Type information** | the size of VMTs and RTTI per unit and namespace |
+| **Foldable code** | how much generic code is identical across instantiations and could be shared |
 | **Comparison** | the differences to a baseline (see below) |
 
 ## Comparing two builds
@@ -149,7 +167,7 @@ If the executables are there as well, the comparison also covers what they tell 
 
 | Keys | Action |
 |---|---|
-| Ctrl+O | Open a map |
+| Ctrl+O | Open a map or executable |
 | F5 | Reload |
 | Ctrl+Shift+O | Compare with another map or executable |
 | Alt+← / Alt+→ | Back / forward |
@@ -165,7 +183,7 @@ If the executables are there as well, the comparison also covers what they tell 
 
 ## Limits
 
-- A `.map` file contains no type information: the size of a record or class instance cannot be shown.
+- A `.map` file contains no type information: the size of a record cannot be shown. The instance size of a class comes from the executable (*Delphi* branch).
 - Unit contributions per segment are exact. Symbol sizes are an approximation: the distance to the next symbol, capped at the end of the unit's contribution.
 - Type information of records and enums has no symbol of its own, so the *Type information* report is an estimate, not an exact sum.
 

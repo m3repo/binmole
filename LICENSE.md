@@ -1,17 +1,17 @@
-# mapScope — Licensing
+# binMole — Licensing
 
 This repository holds two kinds of material, each under its own terms.
 
-1. **The program mapScope (`mapScope.exe`)** — free of charge, proprietary. Full text below under "A. Program License".
+1. **The program binMole (`binMole.exe`)** — free of charge, proprietary. Full text below under "A. Program License".
 2. **The documentation in this repository** (README, `docs/`) — [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). Share and adapt it, including commercially, as long as you give appropriate credit to Martin Niedergesäß and indicate whether changes were made.
 
-The source code of mapScope is not published and is not part of this repository.
+The source code of binMole is not published and is not part of this repository.
 
 © 2026 Martin Niedergesäß
 
 ---
 
-## A. Program License (`mapScope.exe`)
+## A. Program License (`binMole.exe`)
 
 ### License
 
@@ -23,7 +23,7 @@ Modification, renaming, decompilation, reverse engineering, commercial exploitat
 
 ### Analysing Third-Party Software
 
-mapScope is intended for analysing your own builds. If you open executables, DLLs or packages of other vendors, you alone are responsible for complying with their license terms and with the applicable law, in particular restrictions on reverse engineering, decompilation and disassembly, and the copyright in embedded content such as images and texts. mapScope does not circumvent copy protection, encryption or other technical protection measures. The author accepts no liability for any use of the program that infringes the rights of third parties.
+binMole is intended for analysing your own builds. If you open executables, DLLs or packages of other vendors, you alone are responsible for complying with their license terms and with the applicable law, in particular restrictions on reverse engineering, decompilation and disassembly, and the copyright in embedded content such as images and texts. binMole does not circumvent copy protection, encryption or other technical protection measures. The author accepts no liability for any use of the program that infringes the rights of third parties.
 
 ### Beta Version
 
@@ -43,7 +43,7 @@ Mandatory statutory liability remains unaffected, in particular liability for in
 
 ---
 
-## B. Third-Party Components (contained in `mapScope.exe`)
+## B. Third-Party Components (contained in `binMole.exe`)
 
 These components remain the property of their respective authors and are subject to their original licenses, which are reproduced or referenced below.
 

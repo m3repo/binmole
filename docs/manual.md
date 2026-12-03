@@ -1,6 +1,8 @@
-# mapScope manual
+# binMole manual
 
-mapScope shows what is inside your Delphi executable. It reads the detailed `.map` file the linker writes next to your EXE, DLL or BPL and breaks the binary down into segments, units, classes, methods and resources — with exact sizes, charts, the machine code and the bytes themselves. Without a map it still reads the executable itself: headers, sections, imports, resources, and the units and classes of a Delphi binary. Use it to find out why an executable is as large as it is, what a library or a generic type really costs, and what changed between two builds.
+*binMole was called mapScope until December 2026. Only the name changed: settings, sessions and saved links of mapScope are taken over on first start.*
+
+binMole shows what is inside your Delphi executable. It reads the detailed `.map` file the linker writes next to your EXE, DLL or BPL and breaks the binary down into segments, units, classes, methods and resources — with exact sizes, charts, the machine code and the bytes themselves. Without a map it still reads the executable itself: headers, sections, imports, resources, and the units and classes of a Delphi binary. Use it to find out why an executable is as large as it is, what a library or a generic type really costs, and what changed between two builds.
 
 **Key features**
 
@@ -12,7 +14,7 @@ mapScope shows what is inside your Delphi executable. It reads the detailed `.ma
 - **Searchable hex view** — the bytes of the real executable, with text, number and byte-sequence search; selected items are highlighted.
 - **URL-based navigation** — every item has its own link; back and forward work like in a browser, and links can be copied.
 
-This manual covers what you need to work with mapScope. It is deliberately short — most things explain themselves once a map is loaded.
+This manual covers what you need to work with binMole. It is deliberately short — most things explain themselves once a map is loaded.
 
 - [Preparing your project](#preparing-your-project)
 - [Opening a file](#opening-a-file)
@@ -33,17 +35,17 @@ This manual covers what you need to work with mapScope. It is deliberately short
 
 ## Preparing your project
 
-mapScope needs the **detailed** map file:
+binMole needs the **detailed** map file:
 
 **Project → Options → Building → Delphi Compiler → Linking → Map file = Detailed**
 
-Build the project. The linker writes `YourProject.map` next to `YourProject.exe`. mapScope works with the map alone, but keep the executable next to it: then you also get the hex dump, resource previews, string tables and the machine code of each routine.
+Build the project. The linker writes `YourProject.map` next to `YourProject.exe`. binMole works with the map alone, but keep the executable next to it: then you also get the hex dump, resource previews, string tables and the machine code of each routine.
 
 ## Opening a file
 
 - **File → Open** (Ctrl+O) and pick a `.map` file or an executable (`.exe`, `.dll`, `.bpl`), or
-- drag one onto the window — for a dragged EXE, DLL or BPL mapScope takes the `.map` next to it if there is one, or
-- pass it on the command line: `mapScope.exe C:\Work\MyApp.map`.
+- drag one onto the window — for a dragged EXE, DLL or BPL binMole takes the `.map` next to it if there is one, or
+- pass it on the command line: `binMole.exe C:\Work\MyApp.map`.
 
 An executable without a map shows what the file itself tells: the branches *Executable*, *Delphi* (for Delphi binaries) and *Resources*, but no segments, units or symbols.
 
@@ -96,7 +98,7 @@ Selecting an entry shows its page: sizes, charts, and lists that link to related
 
 ## Machine code
 
-The page of a routine ends with its **Code**: the disassembly from the executable, with addresses, bytes and instructions. Calls and jumps are named after their target, string literals are shown as text, and the referenced symbols are listed below as links. If mapScope finds your project file (next to the map, or a few levels up from `Win32`/`Win64`), the Pascal source lines stand above the instructions they belong to; otherwise use **File → Set project file…**. Machine code is shown for 32-bit executables; for 64-bit ones the page says so.
+The page of a routine ends with its **Code**: the disassembly from the executable, with addresses, bytes and instructions. Calls and jumps are named after their target, string literals are shown as text, and the referenced symbols are listed below as links. If binMole finds your project file (next to the map, or a few levels up from `Win32`/`Win64`), the Pascal source lines stand above the instructions they belong to; otherwise use **File → Set project file…**. Machine code is shown for 32-bit executables; for 64-bit ones the page says so.
 
 For a method of a generic type, *Other instantiations* lists the same method in the other copies of the type. **compare** opens both side by side: identical, identical except addresses, identical except type arguments, or different — with the differences.
 
@@ -114,7 +116,7 @@ The hex dump shows the bytes of the executable. When you select something in the
 
 **Ctrl+F** in the hex dump (or the magnifier in its header) opens the search bar. **F3** / **Shift+F3** go to the next / previous match.
 
-| You type | mapScope searches for |
+| You type | binMole searches for |
 |---|---|
 | `TForm` | the text — as UTF-16, UTF-8 and ANSI at the same time |
 | `"Access violation"` | text with spaces: put it in quotes |
@@ -144,7 +146,7 @@ To see what a change did to your binary:
 1. Load the map of the current build.
 2. **File → Keep as baseline**.
 3. Change your code and rebuild.
-4. Press **F5** (Reload). mapScope opens the comparison: overall numbers, segments, units that are new, gone or changed in size (with totals, and new or removed units grouped by area such as `Vcl` or `MyLib.Pdf`), symbols that are new, gone or changed in size (grouped by unit and type: methods under their class, copies of a generic type under `TList<>`), plus the changes in generics.
+4. Press **F5** (Reload). binMole opens the comparison: overall numbers, segments, units that are new, gone or changed in size (with totals, and new or removed units grouped by area such as `Vcl` or `MyLib.Pdf`), symbols that are new, gone or changed in size (grouped by unit and type: methods under their class, copies of a generic type under `TList<>`), plus the changes in generics.
 
 If the executables are there as well, the comparison also covers what they tell themselves: file size and sections, imported DLLs and functions (new imports are often the quickest hint at what a change pulls in), Delphi classes that are new, gone or have a different instance size, published methods, and resources.
 
@@ -189,6 +191,6 @@ If the executables are there as well, the comparison also covers what they tell 
 
 ## Other vendors' executables
 
-mapScope is made for analysing your own builds. It can also open executables without a map, including those of other vendors. Many license agreements restrict reverse engineering, decompilation or disassembly, and embedded images and texts are protected by copyright. If you open software you did not build yourself, you are responsible for complying with its license terms and the applicable law. In the European Union, for example, a lawful user may observe and study how a program works, while decompiling it is only permitted within narrow limits (such as interoperability).
+binMole is made for analysing your own builds. It can also open executables without a map, including those of other vendors. Many license agreements restrict reverse engineering, decompilation or disassembly, and embedded images and texts are protected by copyright. If you open software you did not build yourself, you are responsible for complying with its license terms and the applicable law. In the European Union, for example, a lawful user may observe and study how a program works, while decompiling it is only permitted within narrow limits (such as interoperability).
 
-mapScope only reads files. It does not circumvent copy protection, encryption or other technical protection measures. See also `LICENSE.md`.
+binMole only reads files. It does not circumvent copy protection, encryption or other technical protection measures. See also `LICENSE.md`.

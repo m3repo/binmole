@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        mapScope is in public beta, so this is the right time. **English or German, both are fine.**
+        binMole is in public beta, so this is the right time. **English or German, both are fine.**
   - type: textarea
     id: idea
     attributes:
@@ -20,5 +20,5 @@ body:
   - type: input
     id: version
     attributes:
-      label: mapScope version
+      label: binMole version
       placeholder: 0.7.0.77

@@ -4,5 +4,5 @@ contact_links:
     url: mailto:mdView@outlook.de
     about: A crash log or a .map file carries paths and names from your machine — mail it instead of posting it.
   - name: Manual
-    url: https://github.com/m3repo/mapscope/blob/master/docs/manual.md
+    url: https://github.com/m3repo/binmole/blob/master/docs/manual.md
     about: Opening a map, the tree, the hex dump, searching, reports, comparing builds.

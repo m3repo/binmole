@@ -1,13 +1,15 @@
-# mapScope
+# binMole
+
+*binMole — formerly mapScope. Renamed in December 2026; settings, sessions and the licence agreement move over automatically on first start. Releases up to 0.7.0 Beta 1 are still named mapScope.*
 
 **See what is inside your Delphi executable.**
 
-<!-- Animierter Screenshot (GIF, 45 s, Schleife; Szene mapscope-source\docs\release.m3scene): Übersicht, Units, Symbole mit Hexdump, Generics, Icon, String-Tabelle -->
-![mapScope: overview of a map, units and symbols, bytes in the hex dump, generics report, icon and string resources](docs/img/mapscope-tour.gif)
+<!-- Animierter Screenshot (GIF, 45 s, Schleife; Szene binmole-source\docs\release.m3scene): Übersicht, Units, Symbole mit Hexdump, Generics, Icon, String-Tabelle -->
+![binMole: overview of a map, units and symbols, bytes in the hex dump, generics report, icon and string resources](docs/img/mapscope-tour.gif)
 
-mapScope reads the detailed `.map` file that the Delphi linker writes next to your EXE, DLL or BPL and shows where the bytes go: segments, units, classes, methods, resources — with sizes, charts and a hex dump of the actual executable. **Includes an in-depth analysis of generics and RTTI**.
+binMole reads the detailed `.map` file that the Delphi linker writes next to your EXE, DLL or BPL and shows where the bytes go: segments, units, classes, methods, resources — with sizes, charts and a hex dump of the actual executable. **Includes an in-depth analysis of generics and RTTI**.
 
-> **Public beta.** mapScope is free to use. Features may still change; feedback and bug reports are welcome (see [Issues](../../issues)). It has been tested with map files from Delphi 12. If something looks wrong with another Delphi version, please open an issue and attach the .map and EXE of a small demo project as a ZIP file.
+> **Public beta.** binMole is free to use. Features may still change; feedback and bug reports are welcome (see [Issues](../../issues)). It has been tested with map files from Delphi 12. If something looks wrong with another Delphi version, please open an issue and attach the .map and EXE of a small demo project as a ZIP file.
 
 ## What it does
 
@@ -21,22 +23,22 @@ mapScope reads the detailed `.map` file that the Delphi linker writes next to yo
 
 ## Download
 
-**[Download from Releases](../../releases)** — during the beta, releases are marked as pre-release. mapScope is portable: a signed EXE in a ZIP file — no installer, no setup. Unzip and run.
+**[Download from Releases](../../releases)** — during the beta, releases are marked as pre-release. binMole is portable: a signed EXE in a ZIP file — no installer, no setup. Unzip and run.
 
 ## Quick start
 
 1. In Delphi, open **Project → Options → Building → Delphi Compiler → Linking** and set **Map file** to **Detailed**. Build your project.
-2. Start mapScope and open the `.map` file (**File → Open**, Ctrl+O), or drag the `.map` — or the EXE itself — onto the window.
+2. Start binMole and open the `.map` file (**File → Open**, Ctrl+O), or drag the `.map` — or the EXE itself — onto the window.
 3. Browse the tree on the left. Keep the EXE next to the `.map` to get the hex dump.
 
 The [manual](docs/manual.md) explains the rest.
 
 ## Good to know
 
-- **Offline.** mapScope does not import a single networking DLL — no telemetry, no update checks. Every release is checked against a baseline of its imports before it is signed.
-- mapScope only reads the `.map` file and the executable. It never changes them, and it does not lock the EXE — you can rebuild while mapScope is open and press F5 to reload.
+- **Offline.** binMole does not import a single networking DLL — no telemetry, no update checks. Every release is checked against a baseline of its imports before it is signed.
+- binMole only reads the `.map` file and the executable. It never changes them, and it does not lock the EXE — you can rebuild while binMole is open and press F5 to reload.
 - Record and class *sizes* are not in a `.map` file (it has no type information). What you get are exact unit contributions per segment and approximate symbol sizes (distance to the next symbol).
 
 ## License
 
-Free to use; redistribution of the unmodified program is allowed. See [LICENSE.md](LICENSE.md); third-party components are listed there as well. The source code of mapScope is not published.
+Free to use; redistribution of the unmodified program is allowed. See [LICENSE.md](LICENSE.md); third-party components are listed there as well. The source code of binMole is not published.

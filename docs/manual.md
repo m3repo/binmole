@@ -99,7 +99,7 @@ Selecting an entry shows its page: sizes, charts, and lists that link to related
 
 ## Machine code
 
-The page of a routine ends with its **Code**: the disassembly from the executable, with addresses, bytes and instructions. Calls and jumps are named after their target, string literals are shown as text, and the referenced symbols are listed below as links. If binMole finds your project file (next to the map, or a few levels up from `Win32`/`Win64`), the Pascal source lines stand above the instructions they belong to; otherwise use **File → Set project file…**. Machine code is shown for 32-bit executables; for 64-bit ones the page says so.
+The page of a routine ends with its **Code**: the disassembly from the executable, with addresses, bytes and instructions. Calls and jumps are named after their target, string literals are shown as text, and the referenced symbols are listed below as links. If binMole finds your project file (next to the map, or a few levels up from `Win32`/`Win64`), the Pascal source lines stand above the instructions they belong to; otherwise use **File → Set project file…**. Source lines need line numbers in the map: the linker writes them only when the project is compiled with *Debug information* (Project → Options → Building → Delphi Compiler → Compiling). Release configurations often have it switched off; switching it on does not change the executable, only the map grows. Machine code is shown for 32-bit executables; for 64-bit ones the page says so.
 
 For a method of a generic type, *Other instantiations* lists the same method in the other copies of the type. **compare** opens both side by side: identical, identical except addresses, identical except type arguments, or different — with the differences.
 

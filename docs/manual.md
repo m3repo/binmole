@@ -79,7 +79,7 @@ Light and dark mode: the moon icon in the bar on the left.
 | **Delphi** | units and classes found in the executable, and the class hierarchy; a class page shows its ancestors, instance size, published fields and methods |
 | **Reports** | evaluations across all units (see [Reports](#reports)) |
 
-Each entry shows its size. **Ctrl+F3** (or the magnifier above the tree) filters the tree by name.
+Each entry shows its size. **Just start typing** in the tree to jump to the next visible entry whose name matches (same rules as the quick filter below, e.g. `sys cla`); the matches are highlighted and nothing is hidden. **F3** / **Shift+F3** go to the next / previous match, Backspace corrects, **Esc** ends. **Ctrl+F3** (or the magnifier above the tree) filters the tree by name.
 
 **Ctrl+Q** filters only the level of the focused entry (quick filter). The text matches from the beginning of the name; separate parts with spaces, and they must appear in that order — `sys cla` finds `System.Classes`. Start with a space to match anywhere in the name. Pressing **Ctrl+Q** again switches to the other mode, where the letters only have to appear in order (`syscls`).
 
@@ -110,6 +110,7 @@ The hex dump shows the bytes of the executable. When you select something in the
 - **Click** a byte: the footer tells you the section, the address and the symbol it belongs to.
 - **Double-click** a byte: jumps to that symbol or resource in the tree.
 - **Drag** (or Shift+click) selects bytes.
+- The narrow strip at the right edge shows the whole file: every highlighted area as a mark, the visible part in the accent colour. Click or drag in it to jump — handy when the parts of a class lie far apart (type information first, methods much further down).
 - **View → Text as text** shows text resources (manifest, XML, HTML …) as readable text instead of hex.
 - **Right-click** a highlighted area for: *Copy as hex text*, *Copy as text*, *Save bytes…*, *Set length…*, and *Keep mark* — a kept mark stays until you remove it and can be renamed.
 
@@ -174,6 +175,7 @@ If the executables are there as well, the comparison also covers what they tell 
 | F5 | Reload |
 | Ctrl+Shift+O | Compare with another map or executable |
 | Alt+← / Alt+→ | Back / forward |
+| Typing in the tree | Jump to the next matching entry (F3 / Shift+F3: next / previous, Esc: end) |
 | Ctrl+F3 | Filter the tree |
 | Ctrl+Q | Filter the current tree level (again: switch mode) |
 | Ctrl+F, F3, Shift+F3 | Search in the page or hex dump, next / previous match |

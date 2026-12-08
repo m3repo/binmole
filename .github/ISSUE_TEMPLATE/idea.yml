@@ -21,4 +21,4 @@ body:
     id: version
     attributes:
       label: binMole version
-      placeholder: 0.7.0.77
+      placeholder: 0.8.0.145

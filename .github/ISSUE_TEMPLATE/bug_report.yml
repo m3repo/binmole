@@ -13,7 +13,7 @@ body:
     attributes:
       label: binMole version
       description: ? → About, or right-click `binMole.exe` → Properties → Details.
-      placeholder: 0.7.0.77
+      placeholder: 0.8.0.145
     validations:
       required: true
   - type: input

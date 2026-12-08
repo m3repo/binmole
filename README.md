@@ -4,8 +4,8 @@
 
 **See what is inside your Delphi executable.**
 
-<!-- Animierter Screenshot (GIF, 45 s, Schleife; Szene binmole-source\docs\release.m3scene): Übersicht, Units, Symbole mit Hexdump, Generics, Icon, String-Tabelle -->
-![binMole: overview of a map, units and symbols, bytes in the hex dump, generics report, icon and string resources](docs/img/mapscope-tour.gif)
+<!-- Animierter Screenshot (GIF, ca. 53 s, Schleife; Szene binmole-source\docs\release.m3scene): Übersicht, Units, Symbole mit Hexdump, Maschinencode mit Pascal-Zeilen, Generics, Delphi-Klasse, Icon, String-Tabelle -->
+![binMole: overview of a map, units and symbols, bytes in the hex dump, machine code with Pascal source lines, generics report, a class with its instance size, icon and string resources](docs/img/binmole-tour.gif)
 
 binMole reads the detailed `.map` file that the Delphi linker writes next to your EXE, DLL or BPL and shows where the bytes go: segments, units, classes, methods, resources — with sizes, charts and a hex dump of the actual executable. **Includes an in-depth analysis of generics and RTTI**.
 

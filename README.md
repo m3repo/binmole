@@ -17,9 +17,11 @@ binMole reads the detailed `.map` file that the Delphi linker writes next to you
 - **Pages with numbers and charts** — overview, every segment, unit, symbol and resource has its own page with sizes and links.
 - **Hex dump of the real executable** — select a unit or symbol and its bytes are highlighted; click a byte to see which symbol it belongs to.
 - **Binary search** — find text, numbers and byte sequences in the executable.
-- **Resources** — preview images and icons, read string tables.
+- **Machine code** — the disassembly of each routine, with the Pascal source lines above it; compare two instantiations of a generic method.
+- **Executables without a map** — headers, sections, imports, Delphi units and classes with their instance sizes, straight from any EXE, DLL or BPL.
+- **Resources** — preview images, icons and SVG, read string tables and Delphi forms, decode version information and manifest.
 - **Reports** — what generics cost you, how much type information (VMT/RTTI) is in your binary.
-- **Before/after comparison** — keep a baseline, rebuild, and see which units grew or shrank.
+- **Before/after comparison** — keep a baseline, rebuild, and see which units, symbols, imports, classes and resources changed.
 
 ## Download
 
@@ -37,7 +39,7 @@ The [manual](docs/manual.md) explains the rest.
 
 - **Offline.** binMole does not import a single networking DLL — no telemetry, no update checks. Every release is checked against a baseline of its imports before it is signed.
 - binMole only reads the `.map` file and the executable. It never changes them, and it does not lock the EXE — you can rebuild while binMole is open and press F5 to reload.
-- Record and class *sizes* are not in a `.map` file (it has no type information). What you get are exact unit contributions per segment and approximate symbol sizes (distance to the next symbol).
+- Record sizes are not in a `.map` file (it has no type information). What you get are exact unit contributions per segment and approximate symbol sizes (distance to the next symbol). The instance size of a class comes from the executable.
 
 ## License
 

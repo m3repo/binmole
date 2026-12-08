@@ -10,7 +10,7 @@ binMole shows what is inside your Delphi executable. It reads the detailed `.map
 - **Compare with a baseline** — keep the current map, rebuild, and see which units, segments, generics, imports, classes and resources changed.
 - **Machine code** — the disassembly of each routine, with the Pascal source lines above it; compare the code of two generic instantiations.
 - **Executables without a map** — headers, sections, imports, resources, Delphi units and classes with their instance sizes.
-- **Resource browser** — string tables as text, images, icons and SVG as previews, Delphi forms as text.
+- **Resource browser** — string tables as text, images, icons and SVG as previews, Delphi forms as text, version information and manifest decoded.
 - **Searchable hex view** — the bytes of the real executable, with text, number and byte-sequence search; selected items are highlighted.
 - **URL-based navigation** — every item has its own link; back and forward work like in a browser, and links can be copied.
 
@@ -91,6 +91,7 @@ Right-click an entry for its context menu: copy a link to it, or **Show in hex d
 
 Selecting an entry shows its page: sizes, charts, and lists that link to related items — a unit page lists its contributions and largest symbols, a symbol page its neighbours, and so on. After loading, the overview page summarizes the whole map.
 
+- A line of links below the title jumps to the sections of the page.
 - **Ctrl+F** searches in the page, **F3** finds the next match.
 - **Ctrl+Plus / Ctrl+Minus / Ctrl+0** (or Ctrl+mouse wheel) zoom.
 - Addresses and file offsets on the executable and resource pages are links: a click selects those bytes in the hex dump.
@@ -128,7 +129,7 @@ Text is found regardless of case. The **Sel** button limits the search to the by
 
 ## Resources
 
-Under **Resources** in the tree you find the resources of the executable by type. Images (PNG, JPEG, GIF, BMP, SVG) and icons are shown as a preview — an icon group shows all its sizes side by side, an SVG also shows its XML. String tables list their texts with their numbers. Delphi forms are shown as text, as in the form editor's *View as Text*, with embedded images as previews; the form links to its class in the *Delphi* branch and back.
+Under **Resources** in the tree you find the resources of the executable by type. Images (PNG, JPEG, GIF, BMP, SVG) and icons are shown as a preview — an icon group shows all its sizes side by side, an SVG also shows its XML. String tables list their texts with their numbers. Delphi forms are shown as text, as in the form editor's *View as Text*, with embedded images as previews; the form links to its class in the *Delphi* branch and back. The version information (`RT_VERSION`) and the manifest (`RT_MANIFEST`) are decoded: version numbers, product and company, the requested execution level, supported Windows versions, DPI awareness and the other Windows settings. Their key data also appear on the overview and on the *Executable* page.
 
 ## Reports
 
@@ -148,7 +149,7 @@ To see what a change did to your binary:
 3. Change your code and rebuild.
 4. Press **F5** (Reload). binMole opens the comparison: overall numbers, segments, units that are new, gone or changed in size (with totals, and new or removed units grouped by area such as `Vcl` or `MyLib.Pdf`), symbols that are new, gone or changed in size (grouped by unit and type: methods under their class, copies of a generic type under `TList<>`), plus the changes in generics.
 
-If the executables are there as well, the comparison also covers what they tell themselves: file size and sections, imported DLLs and functions (new imports are often the quickest hint at what a change pulls in), Delphi classes that are new, gone or have a different instance size, published methods, and resources.
+If the executables are there as well, the comparison also covers what they tell themselves: file size and sections, imported DLLs and functions (new imports are often the quickest hint at what a change pulls in), Delphi classes that are new, gone or have a different instance size, published methods, resources, the version information and the manifest.
 
 **File → Compare with…** (Ctrl+Shift+O) compares the loaded map with any other `.map` file, or with an EXE, DLL or BPL, instead. Two executables without a map can be compared, too — then only the executable part is shown. This also works for two different programs: load the map of the program that has a feature, then compare it with the map of the program that lacks it. Everything listed as *new* (new units, new symbols in shared units) is what the first program has in addition — an upper limit for what the feature would add to the second one.
 

@@ -41,6 +41,10 @@ The [manual](docs/manual.md) explains the rest.
 - binMole only reads the `.map` file and the executable. It never changes them, and it does not lock the EXE — you can rebuild while binMole is open and press F5 to reload.
 - Record sizes are not in a `.map` file (it has no type information). What you get are exact unit contributions per segment and approximate symbol sizes (distance to the next symbol). The instance size of a class comes from the executable.
 
+## Support binMole
+
+If binMole is useful to you, a ⭐ **star** on this repository or a mention to a colleague helps a lot — that is how others find it. Thank you!
+
 ## License
 
 Free to use; redistribution of the unmodified program is allowed. See [LICENSE.md](LICENSE.md); third-party components are listed there as well. The source code of binMole is not published.

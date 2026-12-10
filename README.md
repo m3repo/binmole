@@ -25,7 +25,7 @@ binMole reads the detailed `.map` file that the Delphi linker writes next to you
 
 ## Download
 
-**[Download from Releases](../../releases)** — during the beta, releases are marked as pre-release. binMole is portable: a signed EXE in a ZIP file — no installer, no setup. Unzip and run.
+**[Download from Releases](../../releases)** — during the beta, releases are marked as pre-release. binMole is portable: a signed EXE in a ZIP file — no installer, no setup. Unzip and run. More about binMole, with screenshots: [smart-software-tools.com/binmole](https://smart-software-tools.com/binmole/).
 
 ## Quick start
 
@@ -33,7 +33,7 @@ binMole reads the detailed `.map` file that the Delphi linker writes next to you
 2. Start binMole and open the `.map` file (**File → Open**, Ctrl+O), or drag the `.map` — or the EXE itself — onto the window.
 3. Browse the tree on the left. Keep the EXE next to the `.map` to get the hex dump.
 
-The [manual](docs/manual.md) explains the rest.
+The [manual](docs/manual.md) explains the rest — it is also [online on the website](https://smart-software-tools.com/binmole/manual/).
 
 ## Good to know
 
@@ -44,6 +44,10 @@ The [manual](docs/manual.md) explains the rest.
 ## Support binMole
 
 If binMole is useful to you, a ⭐ **star** on this repository or a mention to a colleague helps a lot — that is how others find it. Thank you!
+
+## More tools
+
+binMole is one of the [Smart Software Tools](https://smart-software-tools.com/) — the website lists the other tools by the same author, such as pdfMole and mdVü.
 
 ## License
 

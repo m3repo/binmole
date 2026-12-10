@@ -133,6 +133,8 @@ Text is found regardless of case. The **Sel** button limits the search to the by
 
 Under **Resources** in the tree you find the resources of the executable by type. Images (PNG, JPEG, GIF, BMP, SVG) and icons are shown as a preview — an icon group shows all its sizes side by side, an SVG also shows its XML. String tables list their texts with their numbers. Delphi forms are shown as text, as in the form editor's *View as Text*, with embedded images as previews; the form links to its class in the *Delphi* branch and back. The version information (`RT_VERSION`) and the manifest (`RT_MANIFEST`) are decoded: version numbers, product and company, the requested execution level, supported Windows versions, DPI awareness and the other Windows settings. Their key data also appear on the overview and on the *Executable* page.
 
+*RCDATA* is grouped by content (images, forms, text, archives, …). Resources packed with gzip or zlib — data a program unpacks only at run time — get a section *Packed data*: stored and unpacked size, **Save unpacked…**, **Show unpacked in hex dump**, and for text the first part right on the page.
+
 ## Reports
 
 | Report | What it shows |

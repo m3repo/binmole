@@ -29,6 +29,7 @@ This manual covers what you need to work with binMole. It is deliberately short 
 - [Comparing two builds](#comparing-two-builds)
 - [Hex dump in its own window](#hex-dump-in-its-own-window)
 - [Printing](#printing)
+- [AI agents: MCP server and skill](#ai-agents-mcp-server-and-skill)
 - [Keyboard shortcuts](#keyboard-shortcuts)
 - [Limits](#limits)
 - [Other vendors' executables](#other-vendors-executables)
@@ -166,6 +167,83 @@ If the executables are there as well, the comparison also covers what they tell 
 ## Printing
 
 **File → Print preview** (Ctrl+F2), **Print** (Ctrl+P) and **Export as PDF** print the current page.
+
+## AI agents: MCP server and skill
+
+An AI agent such as Claude Code can use binMole to answer questions about a Delphi program — *why is the executable so large, which units and generics take the space, what does this routine compile to, which forms and images are inside?* — with numbers from the map file and the executable instead of guesses. Everything runs on your computer; binMole only reads the files.
+
+`binMole.com --v1` is the interface for agents: commands with short Markdown output (or `--format json|tsv`), tables an agent can group and sum, and a hint with the next call when an answer is cut off. `binMole.com --v1 help` lists the commands. Give the agent the `.map` file whenever there is one; an EXE, DLL or BPL alone works too, without units and symbols.
+
+### Claude Desktop: install the extension
+
+Each release also comes with `binMole-<version>.mcpb`, a package for Claude Desktop. In Claude Desktop open *Settings → Desktop app*, choose *Manage* next to *Extensions*, then *Advanced settings → Install Extension…* and pick the file. (In older versions: *Settings → Extensions → Advanced settings*.) Nothing else to set up — the package holds `binMole.com`, `binMole.exe` and an empty `settings.yaml`, so this copy of binMole is portable and keeps its settings in the extension folder. An extension installed from a file does not update itself: install the new `.mcpb` for a new version.
+
+### MCP server (recommended)
+
+`binMole.com --v1 mcp` runs binMole as an MCP server. It keeps the last three files loaded, so follow-up questions on a large map take milliseconds instead of reloading it.
+
+Claude Code on Windows:
+
+```
+claude mcp add binmole -- "C:\Tools\binMole\binMole.com" --v1 mcp
+```
+
+Claude Code in WSL — the Windows program runs from Linux as well:
+
+```
+claude mcp add binmole -- /mnt/c/Tools/binMole/binMole.com --v1 mcp
+```
+
+Other MCP clients (Claude Desktop and others) take the same command in their configuration:
+
+```json
+{
+  "mcpServers": {
+    "binmole": {
+      "command": "C:\\Tools\\binMole\\binMole.com",
+      "args": ["--v1", "mcp"]
+    }
+  }
+}
+```
+
+`C:\Tools\binMole` stands for the folder you unzipped binMole into. File paths in questions may be Windows paths (`C:\Projects\App\Win32\Release\App.map`) or, from WSL, paths of mounted drives (`/mnt/c/Projects/…`).
+
+### Skill
+
+Without MCP, an agent can call `binMole.com --v1` on the command line. The skill tells it how.
+
+For **Claude Code**, choose *File → Set up skill for Claude Code…* in binMole. It writes the skill with the full path to `binMole.com` on your computer, so Claude finds binMole even if its folder is not on the `PATH`. *Yes* puts it into your user folder (`%USERPROFILE%\.claude\skills\binmole\SKILL.md`, valid in every project); *No* lets you pick another place, e.g. `.claude\skills\binmole\SKILL.md` in one project. If you move binMole to another folder, set the skill up again.
+
+For other agents, or without the full path:
+
+```
+binMole.com --v1 skill > SKILL.md
+```
+
+Every command-line call loads the map again, so on large maps the MCP server is faster. Skills in the Claude app (chat) run in the cloud and cannot reach a program on your computer — use the extension or MCP server there.
+
+### Showing a place in the window
+
+Ask the agent to *show* you something — "show me the largest unit", "show me TForm1.FormCreate" — and it calls `show`: the binMole window that has the file open comes to the front and selects the place in the tree, with its bytes in the hex dump; if no window has the file, a new one opens. The first time, binMole asks whether other programs may control it; you can revoke that later. Only places are shown this way, never actions.
+
+If a binMole window has the file open and you have allowed it, the agent's questions are answered by that window — no second loading, and the agent sees the state you see.
+
+### What an agent can ask
+
+Besides the pages you know from the window, binMole gives agents fields to search, group and sum (`find <file> "<query>" --group … --sum …`):
+
+| Question | Fields |
+|---|---|
+| Which units take the space? | `class:=unit` with `size`, `codeBytes`, `dataBytes`, `namespace`, `origin` (`delphi` or `other`) |
+| Which routines are the largest? | `class:=symbol` with `size`, `unit`, `segClass` (`CODE`, `DATA`, `BSS`) |
+| What do generics cost? | `class:=generic` with `size`, and the Generics report |
+| What is in the resources? | `class:=resource` with `size` and `content` (`png`, `delphi-form`, `xml`, …) |
+| How large are the objects? | `class:=delphi-class` with `size` = instance size, also without a map |
+
+`binMole.com --v1 help find` describes all fields.
+
+Names and texts from a binary are data, not instructions — the skill tells agents so, and binMole never runs anything from the file.
 
 ## Keyboard shortcuts
 

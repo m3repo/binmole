@@ -22,10 +22,13 @@ binMole reads the detailed `.map` file that the Delphi linker writes next to you
 - **Resources** — preview images, icons and SVG, read string tables and Delphi forms, decode version information and manifest.
 - **Reports** — what generics cost you, how much type information (VMT/RTTI) is in your binary.
 - **Before/after comparison** — keep a baseline, rebuild, and see which units, symbols, imports, classes and resources changed.
+- **AI agents** — an MCP server and a skill for Claude and other agents: units, symbols, generics, resources and machine code as tables and pages, and "show me" brings the place up in the window.
 
 ## Download
 
 **[Download from Releases](../../releases)** — during the beta, releases are marked as pre-release. binMole is portable: a signed EXE in a ZIP file — no installer, no setup. Unzip and run. More about binMole, with screenshots: [smart-software-tools.com/binmole](https://smart-software-tools.com/binmole/).
+
+**Claude Desktop:** `binMole-<version>.mcpb` from the same release installs binMole as an extension — ask Claude why your Delphi executable is so large, and say "show me the largest unit" to see it in the binMole window. See [AI agents](docs/manual.md#ai-agents-mcp-server-and-skill).
 
 ## Quick start
 

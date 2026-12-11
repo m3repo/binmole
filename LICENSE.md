@@ -13,6 +13,7 @@ The source code of binMole is not published and is not part of this repository.
 
 ## A. Program License (`binMole.exe`)
 
+<!-- general:begin: generated from m3/licences/_general.*.md by makelicence, do not edit by hand -->
 ### License
 
 This program may be used free of charge.
@@ -21,11 +22,9 @@ Redistribution of the unmodified program is permitted, provided that all accompa
 
 Modification, renaming, decompilation, reverse engineering, commercial exploitation, or incorporation into other products is not permitted without the express consent of the author, to the extent legally permissible.
 
-### Analysing Third-Party Software
-
-binMole is intended for analysing your own builds. If you open executables, DLLs or packages of other vendors, you alone are responsible for complying with their license terms and with the applicable law, in particular restrictions on reverse engineering, decompilation and disassembly, and the copyright in embedded content such as images and texts. binMole does not circumvent copy protection, encryption or other technical protection measures. The author accepts no liability for any use of the program that infringes the rights of third parties.
-
 ### Beta Version
+
+*Additionally for preview (beta) versions; the program shows this section only in such versions.*
 
 This program is a preview (beta) version intended for testing and evaluation. Features may be incomplete, subject to change, or removed without notice; malfunctions cannot be ruled out. The following notes on warranty and liability apply to this preview version in particular.
 
@@ -37,15 +36,32 @@ No warranty is made that the program is free of defects, complete, permanently a
 
 Appropriate backups should be made before using the program with important or production data.
 
-To the extent permitted by law, the author shall not be liable for any damage arising directly or indirectly from the use of, or the inability to use, this program. This applies in particular to loss of data, business interruption, loss of profit, or other consequential damage.
+To the extent permitted by law, the author shall not be liable for any damage arising directly or indirectly from the use of, or the inability to use, this program.
+This applies in particular to loss of data, business interruption, loss of profit, or other consequential damage.
 
 Mandatory statutory liability remains unaffected, in particular liability for intent and gross negligence as well as for damage resulting from injury to life, body, or health.
+<!-- general:end -->
+
+### Analysing Third-Party Software
+
+binMole is intended for analysing your own builds. If you open executables, DLLs or packages of other vendors, you alone are responsible for complying with their license terms and with the applicable law, in particular restrictions on reverse engineering, decompilation and disassembly, and the copyright in embedded content such as images and texts. binMole does not circumvent copy protection, encryption or other technical protection measures. The author accepts no liability for any use of the program that infringes the rights of third parties.
 
 ---
 
 ## B. Third-Party Components (contained in `binMole.exe`)
 
 These components remain the property of their respective authors and are subject to their original licenses, which are reproduced or referenced below.
+
+<!-- third-party:begin: generated from m3/licences by makelicence, do not edit by hand -->
+| | Component | Licence |
+|---|---|---|
+| 1 | Bootstrap Icons | MIT License |
+| 2 | Virtual TreeView | Mozilla Public License 1.1 |
+| 3 | Image32 / Clipper2 | Boost Software License 1.0 |
+| 4 | Independent JPEG Group (libjpeg) | Independent JPEG Group licence |
+| 5 | zlib | zlib licence |
+
+As intended by the licensors, their licence terms are reproduced below in the original wording.
 
 ### 1. Bootstrap Icons
 
@@ -78,3 +94,4 @@ JPEG library contained in the Delphi runtime library (Vcl.Imaging.jpeg) and used
 ### 5. zlib
 
 Compression library by Jean-loup Gailly and Mark Adler (https://zlib.net), contained in the Delphi runtime library (System.ZLib) and used in unmodified form under the zlib licence (https://zlib.net/zlib_license.html).
+<!-- third-party:end -->

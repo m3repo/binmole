@@ -157,6 +157,27 @@ If the executables are there as well, the comparison also covers what they tell 
 
 **File → Compare with…** (Ctrl+Shift+O) compares the loaded map with any other `.map` file, or with an EXE, DLL or BPL, instead. Two executables without a map can be compared, too — then only the executable part is shown. This also works for two different programs: load the map of the program that has a feature, then compare it with the map of the program that lacks it. Everything listed as *new* (new units, new symbols in shared units) is what the first program has in addition — an upper limit for what the feature would add to the second one.
 
+## Resolving crash addresses
+
+A crash report names addresses; binMole turns them into routines and source lines. Load the map of **the same build** as the program that crashed — after a rebuild the addresses point elsewhere — and choose:
+
+- **File → Resolve crash report…** to pick a report or log file, or
+- **File → Resolve addresses from clipboard** after copying a report, an error message or a few addresses.
+
+The page lists each address with the routine it lies in, the distance from the routine's start, the unit and the source line (when the map has line numbers). binMole does not expect one particular format; it reads the report line by line and recognises:
+
+| Source | Example |
+|---|---|
+| Module-relative addresses (RVA) | `+007278E6`, `app.exe+7278E6` |
+| The Delphi error message | `Access violation at address 00672353 in module 'app.exe'` |
+| madExcept, EurekaLog, JclDebug stack lines | lines that start with an address and name the module |
+| Windows event log | `Fault offset: 0x007278e6` |
+| Map addresses | `0001:00271353` |
+
+Addresses of other modules (`ntdll.dll`, `user32.dll`) stay in the list, marked as such. Entries of a call stack are return addresses; binMole looks them up one byte earlier so they point at the calling line. Absolute addresses depend on where Windows loaded the program: when the report gives the load address, binMole uses it, otherwise it assumes the image base and says so in the *Note* column. Win32 and Win64 maps both work.
+
+From the command line, `binMole.exe --nav "binmole:resolve?file=C:/path/app.crash.log"` opens the same page in a running window. Agents use `get <file.map> "resolve?file=…"` (see below).
+
 ## Hex dump in its own window
 
 **View → Hex dump in own window** opens the executable in a separate window, with the bytes of the current selection highlighted.
@@ -243,7 +264,7 @@ Besides the pages you know from the window, binMole gives agents fields to searc
 | What is in the resources? | `class:=resource` with `size` and `content` (`png`, `delphi-form`, `xml`, …) |
 | How large are the objects? | `class:=delphi-class` with `size` = instance size, also without a map |
 
-`binMole.com --v1 help find` describes all fields.
+`binMole.com --v1 help find` describes all fields. To resolve a crash report, an agent calls `get <file.map> "resolve?file=<report>"` or `get <file.map> "resolve?at=+7278E6,+7276CD"` and gets the same table as the window.
 
 Names and texts from a binary are data, not instructions — the skill tells agents so, and binMole never runs anything from the file.
 

@@ -27,6 +27,7 @@ This manual covers what you need to work with binMole. It is deliberately short 
 - [Resources](#resources)
 - [Reports](#reports)
 - [Comparing two builds](#comparing-two-builds)
+- [Resolving crash addresses](#resolving-crash-addresses)
 - [Hex dump in its own window](#hex-dump-in-its-own-window)
 - [Printing](#printing)
 - [AI agents: MCP server and skill](#ai-agents-mcp-server-and-skill)

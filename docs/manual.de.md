@@ -91,7 +91,7 @@ Ein Rechtsklick auf einen Eintrag öffnet sein Kontextmenü: einen Link darauf k
 
 ## Seiten
 
-Wählen Sie einen Eintrag, erscheint seine Seite: Größen, Diagramme und Listen mit Links auf Verwandtes — die Seite einer Unit nennt ihre Beiträge und größten Symbole, die eines Symbols seine Nachbarn und so weiter. Nach dem Laden fasst die Übersicht die ganze Map zusammen.
+Wählen Sie einen Eintrag, erscheint seine Seite: Größen, Diagramme und Listen mit Links auf Verwandtes — die Seite einer Unit nennt ihre Beiträge und größten Symbole, die eines Symbols seine Nachbarn und so weiter. Haben mehrere Symbole denselben Namen (Überladungen oder lokale Routinen verschiedener Prozeduren), stehen sie unter diesem Namen als *Create (1)*, *Create (2)*, nummeriert nach Adresse, denn die Map nennt keine Parameter; welche welche ist, zeigt die Quelltextzeile auf der Seite. Nach dem Laden fasst die Übersicht die ganze Map zusammen.
 
 - Eine Zeile mit Links unter dem Titel springt zu den Abschnitten der Seite.
 - **Strg+F** sucht auf der Seite, **F3** findet den nächsten Treffer.

@@ -91,7 +91,7 @@ Right-click an entry for its context menu: copy a link to it, or **Show in hex d
 
 ## Pages
 
-Selecting an entry shows its page: sizes, charts, and lists that link to related items — a unit page lists its contributions and largest symbols, a symbol page its neighbours, and so on. After loading, the overview page summarizes the whole map.
+Selecting an entry shows its page: sizes, charts, and lists that link to related items — a unit page lists its contributions and largest symbols, a symbol page its neighbours, and so on. If several symbols share a name (overloads, or local routines of different procedures), they appear below that name as *Create (1)*, *Create (2)*, numbered by address, because the map does not tell their parameters; the source line on the page shows which is which. After loading, the overview page summarizes the whole map.
 
 - A line of links below the title jumps to the sections of the page.
 - **Ctrl+F** searches in the page, **F3** finds the next match.

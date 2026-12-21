@@ -45,7 +45,7 @@ Build the project. The linker writes `YourProject.map` next to `YourProject.exe`
 
 ## Opening a file
 
-- **File → Open** (Ctrl+O) and pick a `.map` file or an executable (`.exe`, `.dll`, `.bpl`), or
+- **File → Open** (Ctrl+O) and pick a `.map` file or an executable (`.exe`, `.dll`, `.bpl`, `.com`, `.ocx`, `.cpl`, `.scr`, `.sys`; the content counts, not the extension), or
 - drag one onto the window — for a dragged EXE, DLL or BPL binMole takes the `.map` next to it if there is one, or
 - pass it on the command line: `binMole.exe C:\Work\MyApp.map`.
 

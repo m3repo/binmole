@@ -45,7 +45,7 @@ Erzeugen Sie das Projekt. Der Linker schreibt `IhrProjekt.map` neben `IhrProjekt
 
 ## Eine Datei öffnen
 
-- Wählen Sie über **Datei → Öffnen** (Strg+O) eine `.map`-Datei oder ein Programm (`.exe`, `.dll`, `.bpl`), oder
+- Wählen Sie über **Datei → Öffnen** (Strg+O) eine `.map`-Datei oder ein Programm (`.exe`, `.dll`, `.bpl`, `.com`, `.ocx`, `.cpl`, `.scr`, `.sys`; es zählt der Inhalt, nicht die Endung), oder
 - ziehen Sie eine solche Datei auf das Fenster — bei einer EXE, DLL oder BPL nimmt binMole die `.map` daneben, wenn es eine gibt, oder
 - übergeben Sie sie auf der Kommandozeile: `binMole.exe C:\Work\MyApp.map`.
 

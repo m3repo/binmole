@@ -43,6 +43,7 @@ The [manual](docs/manual.md) explains the rest — it is also [online on the web
 - **Offline.** binMole does not import a single networking DLL — no telemetry, no update checks. Every release is checked against a baseline of its imports before it is signed.
 - binMole only reads the `.map` file and the executable. It never changes them, and it does not lock the EXE — you can rebuild while binMole is open and press F5 to reload.
 - Record sizes are not in a `.map` file (it has no type information). What you get are exact unit contributions per segment and approximate symbol sizes (distance to the next symbol). The instance size of a class comes from the executable.
+- Machine code is shown for 32-bit executables; 64-bit support for the disassembler follows after 1.0. Map files from Delphi 12 and 13 are tested regularly, older versions less so.
 
 ## Support binMole
 

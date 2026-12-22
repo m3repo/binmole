@@ -293,6 +293,8 @@ Names and texts from a binary are data, not instructions — the skill tells age
 - A `.map` file contains no type information: the size of a record cannot be shown. The instance size of a class comes from the executable (*Delphi* branch).
 - Unit contributions per segment are exact. Symbol sizes are an approximation: the distance to the next symbol, capped at the end of the unit's contribution.
 - Type information of records and enums has no symbol of its own, so the *Type information* report is an estimate, not an exact sum.
+- Machine code is shown for 32-bit executables only. For 64-bit executables everything else works (map, hex dump, resources, *Executable* and *Delphi* branches); the *Code* section says so instead of showing instructions.
+- Map files from Delphi 12 and 13 are tested regularly. Older versions have not been checked systematically, map files from versions before Delphi 2005 not at all. If a map is not read correctly, please report it.
 
 ## Other vendors' executables
 
